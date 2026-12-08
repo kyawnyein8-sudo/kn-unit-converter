@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#168447">
+<title>KN Unit Converter</title>
+<style>
+:root{
+  --bg:#f4fbf5;
+  --surface:#ffffff;
+  --soft:#eaf7ec;
+  --green:#168447;
+  --dark:#075c32;
+  --text:#173326;
+  --muted:#6c7e74;
+  --line:#e1ede4;
+  --shadow:0 6px 20px rgba(22,75,43,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Noto Sans Myanmar","Myanmar Text",Arial,sans-serif;
+  padding:16px;
+}
+.wrap{
+  max-width:580px;
+  margin:0 auto 44px;
+}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 16px;
+  box-shadow:var(--shadow);
+}
+.top h1{
+  margin:0;
+  font-size:17px;
+  font-weight:800;
+  color:var(--dark);
+}
+.top p{
+  margin:3px 0 0;
+  font-size:11px;
+  color:var(--muted);
+}
+.lang-btn{
+  border:1px solid var(--green);
+  background:var(--soft);
+  color:var(--dark);
+  font-weight:700;
+  font-size:12px;
+  padding:8px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.lang-btn:active{transform:scale(.97)}
+
+.mode-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+.mode-tab{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  font-weight:700;
+  font-size:12px;
+  padding:10px;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+.mode-tab.active{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+
+.card{
+  margin-top:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.field-label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.input-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+}
+input[type="number"],select{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  font-weight:700;
+  outline:none;
+}
+input[type="number"]:focus,select:focus{
+  border-color:var(--green);
+  background:var(--surface);
+}
+select{
+  min-width:155px;
+  font-size:13px;
+}
+.presets{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.preset{
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--dark);
+  font-size:11px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.preset:active{transform:scale(.97)}
+
+.ftin-banner{
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:13px;
+  background:var(--soft);
+  border:1px solid #cce6d2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.ftin-banner span{
+  font-size:11px;
+  font-weight:700;
+  color:var(--dark);
+}
+.ftin-banner strong{
+  font-size:15px;
+  font-weight:800;
+  color:var(--green);
+}
+
+.results-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+.results-head h2{
+  margin:0;
+  font-size:14px;
+  color:var(--dark);
+}
+.copy-all{
+  border:0;
+  background:var(--green);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.res-box{
+  border:1px solid var(--line);
+  background:var(--bg);
+  border-radius:14px;
+  padding:12px;
+}
+.res-box.active-source{
+  border-color:var(--green);
+  background:var(--soft);
+}
+.res-unit{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+}
+.res-val{
+  margin-top:4px;
+  font-size:15px;
+  font-weight:800;
+  color:var(--text);
+  word-break:break-word;
+}
+.mini-copy{
+  margin-top:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--dark);
+  font-size:10px;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.note{
+  margin-top:12px;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#173326;
+  color:#fff;
+  font-size:12px;
+  padding:8px 14px;
+  border-radius:999px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+}
+.toast.show{opacity:1}
+
+@media(max-width:440px){
+  .input-row{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="titleText"></h1>
+      <p id="subtitleText"></p>
+    </div>
+    <button class="lang-btn" id="langBtn" type="button">English</button>
+  </header>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tabLength" type="button"></button>
+    <button class="mode-tab" id="tabArea" type="button"></button>
+  </div>
+
+  <section class="card">
+    <label class="field-label" id="inputLabel" for="valInput"></label>
+    <div class="input-row">
+      <input id="valInput" type="number" step="any" value="1" placeholder="0">
+      <select id="unitSelect" aria-label="Unit"></select>
+    </div>
+    <div class="presets" id="presets"></div>
+
+    <div class="ftin-banner" id="ftInBanner">
+      <span id="ftInLabel"></span>
+      <strong id="ftInVal">0' 0"</strong>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="results-head">
+      <h2 id="resultsTitle"></h2>
+      <button class="copy-all" id="copyAllBtn" type="button"></button>
+    </div>
+    <div class="grid" id="resultsGrid"></div>
+    <p class="note" id="noteText"></p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LENGTH_UNITS = [
+  { key: "mm", factor: 0.001, my: "မီလီမီတာ (mm)", en: "Millimeter (mm)", shortMy: "mm · မီလီမီတာ", shortEn: "mm · Millimeter" },
+  { key: "cm", factor: 0.01, my: "စင်တီမီတာ (cm)", en: "Centimeter (cm)", shortMy: "cm · စင်တီမီတာ", shortEn: "cm · Centimeter" },
+  { key: "m",  factor: 1, my: "မီတာ (m)", en: "Meter (m)", shortMy: "m · မီတာ", shortEn: "m · Meter" },
+  { key: "km", factor: 1000, my: "ကီလိုမီတာ (km)", en: "Kilometer (km)", shortMy: "km · ကီလိုမီတာ", shortEn: "km · Kilometer" },
+  { key: "in", factor: 0.0254, my: "လက်မ (inch)", en: "Inch (in)", shortMy: "in · လက်မ", shortEn: "in · Inch" },
+  { key: "ft", factor: 0.3048, my: "ပေ (feet)", en: "Feet (ft)", shortMy: "ft · ပေ", shortEn: "ft · Feet" },
+  { key: "yd", factor: 0.9144, my: "ကိုက် (yard)", en: "Yard (yd)", shortMy: "yd · ကိုက်", shortEn: "yd · Yard" }
+];
+
+const AREA_UNITS = [
+  { key: "sq.in", factor: 0.00064516, my: "စတုရန်းလက်မ (sq.in)", en: "Square Inch (sq.in)", shortMy: "sq.in · စတုရန်းလက်မ", shortEn: "sq.in · Square Inch" },
+  { key: "sq.ft", factor: 0.09290304, my: "စတုရန်းပေ (sq.ft)", en: "Square Feet (sq.ft)", shortMy: "sq.ft · စတုရန်းပေ", shortEn: "sq.ft · Square Feet" },
+  { key: "sq.m",  factor: 1, my: "စတုရန်းမီတာ (sq.m)", en: "Square Meter (sq.m)", shortMy: "sq.m · စတုရန်းမီတာ", shortEn: "sq.m · Square Meter" },
+  { key: "sq.yd", factor: 0.83612736, my: "စတုရန်းကိုက် (sq.yd)", en: "Square Yard (sq.yd)", shortMy: "sq.yd · စတုရန်းကိုက်", shortEn: "sq.yd · Square Yard" },
+  { key: "acre",  factor: 4046.8564224, my: "ဧက (acre)", en: "Acre (acre)", shortMy: "acre · ဧက", shortEn: "acre · Acre" }
+];
+
+const LENGTH_PRESETS = [
+  { val: 1, unit: "ft", my: "၁ ပေ", en: "1 ft" },
+  { val: 12, unit: "ft", my: "၁၂ ပေ", en: "12 ft" },
+  { val: 1, unit: "in", my: "၁ လက်မ", en: "1 in" },
+  { val: 1, unit: "m", my: "၁ မီတာ", en: "1 m" },
+  { val: 100, unit: "mm", my: "၁၀၀ mm", en: "100 mm" }
+];
+
+const AREA_PRESETS = [
+  { val: 100, unit: "sq.ft", my: "၁၀၀ sq.ft", en: "100 sq.ft" },
+  { val: 1000, unit: "sq.ft", my: "၁,၀၀၀ sq.ft", en: "1,000 sq.ft" },
+  { val: 1, unit: "sq.m", my: "၁ sq.m", en: "1 sq.m" },
+  { val: 1, unit: "acre", my: "၁ ဧက", en: "1 acre" }
+];
+
+const I18N = {
+  my: {
+    title: "အတိုင်းအတာ ပြောင်းစက်",
+    subtitle: "KN Construction Tools · mm, cm, m, ft, in, sq.ft",
+    langBtn: "English",
+    tabLength: "📏 အလျား (Length)",
+    tabArea: "📐 ဧရိယာ (Area)",
+    inputLabel: "တန်ဖိုးနှင့် Unit ရွေးပါ",
+    ftInLabel: "ပေ နှင့် လက်မ ခွဲပြချက် (ft' in\")",
+    resultsTitle: "ပြောင်းလဲပြီး ရလဒ်များ",
+    copyAll: "အားလုံး ကူးမည်",
+    copyOne: "ကူးမည်",
+    copied: "Clipboard ထဲ ကူးယူပြီးပါပြီ",
+    lengthNote: "၁ ပေ (ft) = ၁၂ လက်မ (in) = 304.8 mm · ၁ မီတာ = 1000 mm",
+    areaNote: "၁ စတုရန်းမီတာ ≈ 10.7639 sq.ft · ၁ ဧက = 43,560 sq.ft"
+  },
+  en: {
+    title: "Length & Area Converter",
+    subtitle: "KN Construction Tools · mm, cm, m, ft, in, sq.ft",
+    langBtn: "မြန်မာ",
+    tabLength: "📏 Length",
+    tabArea: "📐 Area",
+    inputLabel: "Enter Value & Select Unit",
+    ftInLabel: "Feet & Inches Breakdown (ft' in\")",
+    resultsTitle: "Converted Results",
+    copyAll: "Copy All",
+    copyOne: "Copy",
+    copied: "Copied to clipboard",
+    lengthNote: "1 ft = 12 in = 304.8 mm · 1 m = 1000 mm",
+    areaNote: "1 sq.m ≈ 10.7639 sq.ft · 1 acre = 43,560 sq.ft"
+  }
+};
+
+let lang = "my";
+let mode = "length"; // "length" | "area"
+const $ = id => document.getElementById(id);
+
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function formatNum(n){
+  if(!isFinite(n)) return "0";
+  const rounded = Math.round(n * 1e6) / 1e6;
+  return Number(rounded.toFixed(6)).toLocaleString("en-US", { maximumFractionDigits: 6 });
+}
+
+function formatFeetInches(totalFeet){
+  const sign = totalFeet < 0 ? "-" : "";
+  const absFeet = Math.abs(totalFeet);
+  let feet = Math.floor(absFeet);
+  let inches = Math.round((absFeet - feet) * 12 * 10) / 10;
+  if(inches >= 12){
+    feet += 1;
+    inches = 0;
+  }
+  const incStr = Number.isInteger(inches) ? String(inches) : inches.toFixed(1);
+  return `${sign}${feet}' ${incStr}"`;
+}
+
+function activeUnits(){
+  return mode === "length" ? LENGTH_UNITS : AREA_UNITS;
+}
+
+function activePresets(){
+  return mode === "length" ? LENGTH_PRESETS : AREA_PRESETS;
+}
+
+function populateSelect(preferredKey){
+  const sel = $("unitSelect");
+  const units = activeUnits();
+  sel.innerHTML = "";
+  units.forEach(u => {
+    const opt = document.createElement("option");
+    opt.value = u.key;
+    opt.textContent = lang === "my" ? u.my : u.en;
+    sel.appendChild(opt);
+  });
+  const exists = units.some(u => u.key === preferredKey);
+  sel.value = exists ? preferredKey : (mode === "length" ? "ft" : "sq.ft");
+}
+
+function renderPresets(){
+  const box = $("presets");
+  box.innerHTML = "";
+  activePresets().forEach(p => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset";
+    btn.textContent = lang === "my" ? p.my : p.en;
+    btn.addEventListener("click", () => {
+      $("valInput").value = p.val;
+      $("unitSelect").value = p.unit;
+      renderResults();
+    });
+    box.appendChild(btn);
+  });
+}
+
+function renderResults(){
+  const raw = parseFloat($("valInput").value);
+  const val = isNaN(raw) ? 0 : raw;
+  const units = activeUnits();
+  const srcKey = $("unitSelect").value;
+  const srcUnit = units.find(u => u.key === srcKey) || units[0];
+  const baseVal = val * srcUnit.factor; // meters or sq.meters
+
+  const ftInBanner = $("ftInBanner");
+  if(mode === "length"){
+    ftInBanner.style.display = "flex";
+    const totalFeet = baseVal / 0.3048;
+    $("ftInVal").textContent = formatFeetInches(totalFeet);
+  }else{
+    ftInBanner.style.display = "none";
+  }
+
+  const grid = $("resultsGrid");
+  grid.innerHTML = "";
+
+  units.forEach(u => {
+    const converted = baseVal / u.factor;
+    const formatted = formatNum(converted);
+
+    const box = document.createElement("div");
+    box.className = "res-box" + (u.key === srcKey ? " active-source" : "");
+
+    const label = document.createElement("div");
+    label.className = "res-unit";
+    label.textContent = lang === "my" ? u.shortMy : u.shortEn;
+
+    const num = document.createElement("div");
+    num.className = "res-val";
+    num.textContent = `${formatted} ${u.key}`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mini-copy";
+    btn.textContent = I18N[lang].copyOne;
+    btn.addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${formatted} ${u.key}`);
+      showToast(I18N[lang].copied);
+    });
+
+    box.append(label, num, btn);
+    grid.appendChild(box);
+  });
+}
+
+function applyUI(){
+  const t = I18N[lang];
+  $("titleText").textContent = t.title;
+  $("subtitleText").textContent = t.subtitle;
+  $("langBtn").textContent = t.langBtn;
+  $("tabLength").textContent = t.tabLength;
+  $("tabArea").textContent = t.tabArea;
+  $("inputLabel").textContent = t.inputLabel;
+  $("ftInLabel").textContent = t.ftInLabel;
+  $("resultsTitle").textContent = t.resultsTitle;
+  $("copyAllBtn").textContent = t.copyAll;
+  $("noteText").textContent = mode === "length" ? t.lengthNote : t.areaNote;
+
+  $("tabLength").classList.toggle("active", mode === "length");
+  $("tabArea").classList.toggle("active", mode === "area");
+
+  populateSelect($("unitSelect").value);
+  renderPresets();
+  renderResults();
+}
+
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "my" ? "en" : "my";
+  applyUI();
+});
+
+$("tabLength").addEventListener("click", () => {
+  mode = "length";
+  populateSelect("ft");
+  applyUI();
+});
+
+$("tabArea").addEventListener("click", () => {
+  mode = "area";
+  populateSelect("sq.ft");
+  applyUI();
+});
+
+$("valInput").addEventListener("input", renderResults);
+$("unitSelect").addEventListener("change", renderResults);
+
+$("copyAllBtn").addEventListener("click", () => {
+  const raw = parseFloat($("valInput").value);
+  const val = isNaN(raw) ? 0 : raw;
+  const units = activeUnits();
+  const srcKey = $("unitSelect").value;
+  const srcUnit = units.find(u => u.key === srcKey) || units[0];
+  const baseVal = val * srcUnit.factor;
+
+  const lines = units.map(u => `${u.key}: ${formatNum(baseVal / u.factor)}`);
+  if(mode === "length"){
+    lines.push(`ft' in": ${formatFeetInches(baseVal / 0.3048)}`);
+  }
+  navigator.clipboard?.writeText(lines.join("\n"));
+  showToast(I18N[lang].copied);
+});
+
+populateSelect("ft");
+applyUI();
+</script>
+</body>
+</html>
